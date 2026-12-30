@@ -50,7 +50,8 @@ public final class AchievementRegistry {
                 }
                 try {
                     Achievement a = parse(key.toLowerCase(Locale.ROOT), s);
-                    if (!designs.exists(a.designId())) {
+                    // no design = notifications.default-design
+                    if (!a.designId().isEmpty() && !designs.exists(a.designId())) {
                         logger.warning("Achievement '" + a.id() + "' uses unknown design '" + a.designId()
                                 + "', the default design will be used.");
                     }

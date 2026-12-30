@@ -95,18 +95,9 @@ public final class TriggerListener implements Listener {
             return;
         }
         ItemStack result = event.getRecipe().getResult();
-        int amount = result.getAmount();
-        if (event.isShiftClick()) {
-            // Shift click crafts as many times as the smallest ingredient stack allows.
-            int crafts = Integer.MAX_VALUE;
-            for (ItemStack ingredient : event.getInventory().getMatrix()) {
-                if (ingredient != null && !ingredient.getType().isAir()) {
-                    crafts = Math.min(crafts, ingredient.getAmount());
-                }
-            }
-            if (crafts != Integer.MAX_VALUE) {
-                amount *= crafts;
-            }
+        int amount = CraftCount.items(event);
+        if (amount <= 0) {
+            return;
         }
         plugin.manager().handle(player, TriggerType.CRAFT, result.getType().getKey().getKey(), amount);
     }

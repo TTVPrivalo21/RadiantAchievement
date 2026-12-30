@@ -140,6 +140,8 @@ public final class ToastSender {
         display.add("title", JsonParser.parseString(GsonComponentSerializer.gson().serialize(title)));
         display.add("description", JsonParser.parseString(GsonComponentSerializer.gson().serialize(description)));
         display.addProperty("frame", frame);
+        // required since 26.x for advancements without a parent; never seen, the advancement is removed at once
+        display.addProperty("background", "minecraft:gui/advancements/backgrounds/stone");
         display.addProperty("show_toast", true);
         display.addProperty("announce_to_chat", false);
         display.addProperty("hidden", true);

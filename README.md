@@ -267,14 +267,20 @@ Dependencia en tu `plugin.yml`: `depend: [RadiantAchievements]` (o `softdepend`)
 
 ### Aviso al cambiar el `.jar`
 
-La versión vive solo en `pom.xml` (actual: **1.1.0**); `plugin.yml` la recibe con `${project.version}` y el build genera `target/RadiantAchievements-<version>.jar`, borrando los jars de otras versiones.
+La versión vive solo en `pom.xml` (actual: **1.1.1**); `plugin.yml` la recibe con `${project.version}` y el build genera `target/RadiantAchievements-<version>.jar`, borrando los jars de otras versiones.
 
 Al arrancar, el plugin compara la versión del jar con `plugins/RadiantAchievements/.last-version`:
 
-- No existe → `RadiantAchievements 1.1.0 instalado por primera vez.`
-- Es distinta → bloque en consola `ACTUALIZACIÓN detectada: 1.0.0 -> 1.1.0` (o `DOWNGRADE` si la versión baja).
+- No existe → `RadiantAchievements 1.1.1 instalado por primera vez.`
+- Es distinta → bloque en consola `ACTUALIZACIÓN detectada: 1.1.0 -> 1.1.1` (o `DOWNGRADE` si la versión baja).
 
 Solo después se reescribe `.last-version`.
+
+### Novedades 1.1.1
+
+- Los logros de crafteo cuentan solo lo que se fabrica de verdad: con el inventario lleno ya no suman.
+- Sin avisos falsos de diseño desconocido en los logros que usan el diseño por defecto.
+- Los toasts por paquetes vuelven a funcionar en 26.3.
 
 ### Update checker (GitHub Releases / SpigotMC)
 
